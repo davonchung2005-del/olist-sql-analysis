@@ -46,3 +46,10 @@ WHERE product_height_cm = ''
 UPDATE products SET product_width_cm = NULL
 WHERE product_width_cm = ''
 ;
+
+
+-- order_reviews
+UPDATE order_reviews
+SET review_comment_title = NULLIF(review_comment_title, ''),
+    review_comment_message = NULLIF(review_comment_message, '')
+;
