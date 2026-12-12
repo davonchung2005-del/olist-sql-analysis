@@ -20,7 +20,7 @@ LIMIT 5
 ;
 /*  SP alone has ~42% of all orders, and SP + RJ + MG together have about 2/3. Olist's business is
     concentrated in the southeast. 
-    Orders are only ~3.5% higher than customers (99.441 orders vs 96.096 customers),
+    Orders are only ~3.5% higher than customers (99,441 orders vs 96,096 customers),
     so almost everyone orders exactly once. That means customers rarely come back.
 */
 
@@ -38,4 +38,19 @@ LIMIT 10
     watches_gifts earns almost as much as health_beauty, although the items sold are far fewer than health_beauty (5991 vs 
     9670). This suggests that Olist should treat the two differently: build buyer trust for higher-priced products like
     watches, and encourage larger orders for lower-priced ones such as bed and bath items.
+*/
+
+
+
+-- How is the revenue per month?
+SELECT strftime('%Y-%m', order_purchase_timestamp) AS month, ROUND(SUM(price), 2) AS revenue
+FROM orders
+INNER JOIN order_items
+    ON orders.order_id = order_items.order_id
+GROUP BY month
+ORDER BY month ASC
+;
+/* There was a strong growth between January to November 2017 (1,010271 / 120,313) = 8.4x
+   The peak month was in November 2017 (1,010,271 / 664,219) = +52% over October
+   The revenue in 2018 fluctuates from January to August between about 844,000 and 997,000.
 */
