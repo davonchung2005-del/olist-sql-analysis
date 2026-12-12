@@ -42,7 +42,7 @@ LIMIT 10
 
 
 
--- How is the revenue per month?
+-- How does the revenue developed over time?
 SELECT strftime('%Y-%m', order_purchase_timestamp) AS month, ROUND(SUM(price), 2) AS revenue
 FROM orders
 INNER JOIN order_items
@@ -50,7 +50,9 @@ INNER JOIN order_items
 GROUP BY month
 ORDER BY month ASC
 ;
-/* There was a strong growth between January to November 2017 (1,010271 / 120,313) = 8.4x
+/* There was a strong growth between January and November 2017 (1,010,271 / 120,313) = 8.4x
    The peak month was in November 2017 (1,010,271 / 664,219) = +52% over October
-   The revenue in 2018 fluctuates from January to August between about 844,000 and 997,000.
+   The revenue in 2018 fluctuates from January to August between about 844,000 and 997,000. 
+   The data for 2016 and September 2018 is incomplete (November 2016 is missing completely), so these months shouldn't
+   be compared with the others. 
 */
