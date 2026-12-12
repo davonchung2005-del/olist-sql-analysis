@@ -36,6 +36,6 @@ LIMIT 10
 ;
 /* The top three categories by revenue are health_beauty, watches_gifts and bed_bath_table.
     watches_gifts earns almost as much as health_beauty, although the items sold are far fewer than health_beauty (5991 vs 
-    11115). This suggests that Olist should treat the two differently: build buyer trust for higher_priced products like
+    9670). This suggests that Olist should treat the two differently: build buyer trust for higher-priced products like
     watches, and encourage larger orders for lower-priced ones such as bed and bath items.
 */
