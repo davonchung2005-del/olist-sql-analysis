@@ -38,3 +38,9 @@ The raw files are not included in this repository.
 ```
 
 3. The analysis queries are in `analysis.sql`.
+
+
+
+## Dashboard
+
+[Interactive Tableau dashboard](https://public.tableau.com/app/profile/davon.chung/viz/OlistE-CommerceOverview/Olistoverview): monthly revenue (excluding cancelled and unavailable orders), late delivery rate and review scores.

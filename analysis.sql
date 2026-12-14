@@ -47,6 +47,7 @@ SELECT strftime('%Y-%m', order_purchase_timestamp) AS month, ROUND(SUM(price), 2
 FROM orders
 INNER JOIN order_items
     ON orders.order_id = order_items.order_id
+WHERE order_status NOT IN ('canceled', 'unavailable')
 GROUP BY month
 ORDER BY month ASC
 ;
