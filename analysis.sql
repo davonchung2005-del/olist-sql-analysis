@@ -115,3 +115,17 @@ LIMIT 10;
    the top 10 to get the bonus. Another example is Olist should watch them by checking their rate and review scores, since 
    problems there affect many customers.
 */
+
+
+-- Which sellers are high-volume, with more than 500 orders?
+SELECT substr(seller_id, 1, 8) AS seller_id_shortened, COUNT(DISTINCT order_id) AS orders FROM order_items
+GROUP BY seller_id
+HAVING orders > 500
+ORDER BY orders DESC
+;
+/* High-volume sellers: 26 of 3,095 sellers (0.8%) have more than 500 orders.
+   Together they account for roughly a quarter of all orders.
+   This means order volume depends heavily on very few sellers.
+   Olist should give them an account manager and monitor their late rate
+   and review scores, because problems there affect many customers.
+*/
