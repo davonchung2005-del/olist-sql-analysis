@@ -80,3 +80,22 @@ GROUP BY delivery_status
 ;
 /* 6,534 late deliveries of 96,470 delivered orders (6.8%) arrived late. Olise usually keeps its delivery promise, but
    thousands of customers still got their package after the promised day. 
+*/
+
+
+-- Do late orders get worse reviews?
+SELECT COUNT(*) AS reviews, ROUND(AVG(review_score), 2) AS avg_score,
+    CASE
+        WHEN date(order_delivered_customer_date) > date(order_estimated_delivery_date) THEN 'late'
+        ELSE 'on_time'
+        END AS delivery_status
+FROM orders
+INNER JOIN order_reviews 
+    ON orders.order_id = order_reviews.order_id
+WHERE order_status = 'delivered' AND order_delivered_customer_date IS NOT NULL
+GROUP BY delivery_status;
+/* Late delivery goes together with much lower ratings. It doesn't prove lateness is the only cause, since a late
+   order may have other problems too. 
+   Business use: Improve delivery where delays happen most, warn customers early when an order will be late, and
+                 track both the late rate and review score monthly. 
+*/
