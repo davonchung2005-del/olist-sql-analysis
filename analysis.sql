@@ -129,3 +129,16 @@ ORDER BY orders DESC
    Olist should give them an account manager and monitor their late rate
    and review scores, because problems there affect many customers.
 */
+
+
+-- Which orders never got a review?
+SELECT COUNT(orders.order_id) AS order_without_review
+FROM orders
+LEFT JOIN order_reviews
+    ON orders.order_id = order_reviews.order_id
+WHERE review_score IS NULL;
+/* 768 of 99,441 orders (0.8%) have no review.
+   This means almost all orders are reviewed, so missing reviews are a small problem.
+   Olist could send an automatic reminder and check whether these orders
+   were delivered.
+*/
