@@ -42,7 +42,7 @@ LIMIT 10
 
 
 
--- How did revenue develope over time?
+-- How did revenue develop over time?
 SELECT strftime('%Y-%m', order_purchase_timestamp) AS month, ROUND(SUM(price), 2) AS revenue
 FROM orders
 INNER JOIN order_items
@@ -59,10 +59,24 @@ ORDER BY month ASC
 
 
 -- What is the average order value?
-SELECT ROUND(SUM(price)) AS revenue,
+SELECT ROUND(SUM(price), 2) AS revenue,
        COUNT(DISTINCT order_id) AS orders, 
        ROUND(SUM(price) / COUNT(DISTINCT order_id), 2) AS avg_order_value
 FROM order_items;
 /* A typical order is worth about R$138 before freight. Items per order: 112,650 / 98,666 = 1.14, so most orders have
    only one item. There's room to raise order value with e.g. bundles or "bought together".
 */
+
+
+-- How often are orders delivered late?
+SELECT COUNT(*) AS orders,
+    CASE
+        WHEN date(order_delivered_customer_date) > date(order_estimated_delivery_date) THEN 'late'
+        ELSE 'on_time'
+        END AS delivery_status
+FROM orders
+WHERE order_status = 'delivered' AND order_delivered_customer_date IS NOT NULL
+GROUP BY delivery_status
+;
+/* 6,534 late deliveries of 96,470 delivered orders (6.8%) arrived late. Olise usually keeps its delivery promise, but
+   thousands of customers still got their package after the promised day. 
