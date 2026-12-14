@@ -84,11 +84,12 @@ GROUP BY delivery_status
 
 
 -- Do late orders get worse reviews?
-SELECT COUNT(*) AS reviews, ROUND(AVG(review_score), 2) AS avg_score,
+SELECT 
     CASE
         WHEN date(order_delivered_customer_date) > date(order_estimated_delivery_date) THEN 'late'
         ELSE 'on_time'
-        END AS delivery_status
+        END AS delivery_status,
+    COUNT(*) AS reviews, ROUND(AVG(review_score), 2) AS avg_score
 FROM orders
 INNER JOIN order_reviews 
     ON orders.order_id = order_reviews.order_id
