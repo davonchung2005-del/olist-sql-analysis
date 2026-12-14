@@ -11,3 +11,9 @@ The raw files are not included in this repository.
 - 2,965 orders have no customer delivery date, so they can't be judged as late or on time. The delivery analysis excludes them.
 - 610 products have no category, name, description or photo information. They don't appear in the category ranking.
 - About 88% of reviews have no title and 59% no message. The score analysis is unaffected because it uses only `review_score`.
+
+## Key findings
+- **Late orders get much worse reviews:** 6.8% of delivered orders arrived late, and their average score was 2.27, compared with 4.29 for on-time orders. Warning customers early and reducing delays are worth testing.
+- **Growth levelled off:** monthly revenue was 8.4 times higher in November 2017 than in January 2017, then stayed roughly flat from January to August 2018. Finding new sources of growth should be a priority.
+- **Demand is concentrated in São Paulo:** the state accounts for about 42% of orders. It is a natural place to test delivery or marketing improvements.
+- **Credit cards dominate payments:** they make up about 74% of payments, followed by boleto at about 19%. Both need to work reliably at checkout.
