@@ -17,3 +17,24 @@ The raw files are not included in this repository.
 - **Growth levelled off:** monthly revenue was 8.4 times higher in November 2017 than in January 2017, then stayed roughly flat from January to August 2018. Finding new sources of growth should be a priority.
 - **Demand is concentrated in São Paulo:** the state accounts for about 42% of orders. It is a natural place to test delivery or marketing improvements.
 - **Credit cards dominate payments:** they make up about 74% of payments, followed by boleto at about 19%. Both need to work reliably at checkout.
+
+
+## How to run
+
+1. Download the dataset from Kaggle and put the CSV files in `data/`.
+2. In the project folder, run `sqlite3 olist.db`, then:
+
+```
+.read schema.sql
+.import --csv --skip 1 data/olist_orders_dataset.csv orders
+.import --csv --skip 1 data/olist_customers_dataset.csv customers
+.import --csv --skip 1 data/olist_sellers_dataset.csv sellers
+.import --csv --skip 1 data/product_category_name_translation.csv category_translation
+.import --csv --skip 1 data/olist_products_dataset.csv products
+.import --csv --skip 1 data/olist_order_items_dataset.csv order_items
+.import --csv --skip 1 data/olist_order_payments_dataset.csv order_payments
+.import --csv --skip 1 data/olist_order_reviews_dataset.csv order_reviews
+.read cleaning.sql
+```
+
+3. The analysis queries are in `analysis.sql`.
